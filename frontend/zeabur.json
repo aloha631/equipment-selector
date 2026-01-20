@@ -9,8 +9,14 @@
   },
   "env": {
     "VITE_API_URL": {
-      "description": "後端 API 網址",
+      "description": "後端 API 網址 (例如: https://equipment-selector-backend.zeabur.app)",
       "required": true
     }
-  }
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
 }

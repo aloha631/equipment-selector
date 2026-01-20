@@ -5,7 +5,7 @@ import google.generativeai as genai
 import json
 import os
 import re
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -15,7 +15,7 @@ load_dotenv()
 app = FastAPI(
     title="設備選型查詢 API",
     description="台灣元成機械 - 三大機型自然語言查詢系統",
-    version="2.0.0"
+    version="2.0.0",
 )
 
 # CORS 設定
@@ -55,6 +55,7 @@ class QueryResponse(BaseModel):
 # ============================================================
 # 第一步：LLM 只負責提取參數（不做數值判斷）
 # ============================================================
+
 
 def get_parameter_extraction_prompt():
     """讓 LLM 只提取參數，不做任何數值篩選"""
@@ -151,7 +152,7 @@ def extract_parameters(user_query: str) -> dict:
     if not GEMINI_API_KEY:
         raise HTTPException(status_code=500, detail="Gemini API Key 未設定")
 
-    model = genai.GenerativeModel('gemini-2.0-flash')
+    model = genai.GenerativeModel("gemini-2.0-flash")
     prompt = f"{get_parameter_extraction_prompt()}\n\n用戶問題：{user_query}\n\n請輸出 JSON："
 
     response = model.generate_content(prompt)
@@ -176,13 +177,14 @@ def extract_parameters(user_query: str) -> dict:
             "max_volume": None,
             "min_volume": None,
             "specific_model": None,
-            "needs_interchangeable_pan": False
+            "needs_interchangeable_pan": False,
         }
 
 
 # ============================================================
 # 第二步：程式邏輯精確篩選（100% 準確）
 # ============================================================
+
 
 def find_exact_model_for_weight(equipment_type: str, target_weight: float) -> dict:
     """
@@ -205,7 +207,9 @@ def find_exact_model_for_weight(equipment_type: str, target_weight: float) -> di
     return min(candidates, key=lambda m: m["max_weight"])
 
 
-def find_sc_interchangeable_combination_v2(max_weight: float, min_weight: float) -> dict:
+def find_sc_interchangeable_combination_v2(
+    max_weight: float, min_weight: float
+) -> dict:
     """
     SC 可換膜衣鍋的精確演算法（修正版）
 
@@ -232,7 +236,7 @@ def find_sc_interchangeable_combination_v2(max_weight: float, min_weight: float)
             "success": False,
             "message": f"沒有 SC 型號能處理 {max_weight} 公斤的產量。最大型號 SC-200 最大工作重量為 759 公斤。",
             "main_machine": None,
-            "combination": []
+            "combination": [],
         }
 
     # 步驟 2：從主機往下找，找到能涵蓋 min_weight 的組合
@@ -259,7 +263,7 @@ def find_sc_interchangeable_combination_v2(max_weight: float, min_weight: float)
             "message": f"無法用 3 個連續尺寸涵蓋 {min_weight}-{max_weight} 公斤的範圍。建議的組合最小只能到 {combo_min} 公斤。",
             "main_machine": main_machine,
             "combination": combination,
-            "actual_coverage": {"min": combo_min, "max": combo_max}
+            "actual_coverage": {"min": combo_min, "max": combo_max},
         }
 
     return {
@@ -267,7 +271,7 @@ def find_sc_interchangeable_combination_v2(max_weight: float, min_weight: float)
         "main_machine": main_machine,
         "combination": combination,
         "actual_coverage": {"min": combo_min, "max": combo_max},
-        "query_range": {"min": min_weight, "max": max_weight}
+        "query_range": {"min": min_weight, "max": max_weight},
     }
 
 
@@ -311,7 +315,7 @@ def get_model_info(equipment_type: str, model_name: str) -> dict:
             return model
 
     # 嘗試只匹配數字部分
-    number_match = re.search(r'\d+', model_name)
+    number_match = re.search(r"\d+", model_name)
     if number_match:
         target_number = number_match.group()
         for model in models:
@@ -325,12 +329,13 @@ def get_model_info(equipment_type: str, model_name: str) -> dict:
 # 第三步：格式化輸出
 # ============================================================
 
+
 def format_response(params: dict, result: dict, language: str = "zh") -> str:
     """將查詢結果格式化為自然語言回覆"""
     if not GEMINI_API_KEY:
         return json.dumps(result, ensure_ascii=False, indent=2)
 
-    model = genai.GenerativeModel('gemini-2.0-flash')
+    model = genai.GenerativeModel("gemini-2.0-flash")
 
     if language == "en":
         format_prompt = f"""You are an equipment selection assistant for Yenchen Machinery Co. Ltd. Please respond to the customer based on the following query results in English.
@@ -386,6 +391,7 @@ Please respond to the customer directly:"""
 # ============================================================
 # API 端點
 # ============================================================
+
 
 @app.get("/")
 async def root():
@@ -448,10 +454,15 @@ async def natural_language_query(request: QueryRequest) -> QueryResponse:
                         "type": "model_info",
                         "equipment_type": equipment_type,
                         "model": model_info,
-                        "density_basis": EQUIPMENT_DATA["equipment_types"][equipment_type]["density_basis"]
+                        "density_basis": EQUIPMENT_DATA["equipment_types"][
+                            equipment_type
+                        ]["density_basis"],
                     }
                 else:
-                    result = {"type": "error", "message": f"找不到型號 {params['specific_model']}"}
+                    result = {
+                        "type": "error",
+                        "message": f"找不到型號 {params['specific_model']}",
+                    }
             else:
                 result = {"type": "error", "message": "無法判斷設備類型"}
 
@@ -462,18 +473,22 @@ async def natural_language_query(request: QueryRequest) -> QueryResponse:
                 result = {
                     "type": "list",
                     "equipment_type": equipment_type,
-                    "models": EQUIPMENT_DATA["equipment_types"][equipment_type]["models"]
+                    "models": EQUIPMENT_DATA["equipment_types"][equipment_type][
+                        "models"
+                    ],
                 }
             else:
                 result = {
                     "type": "list_all",
-                    "equipment_types": list(EQUIPMENT_DATA["equipment_types"].keys())
+                    "equipment_types": list(EQUIPMENT_DATA["equipment_types"].keys()),
                 }
 
         elif params["equipment_type"] == "SC" and params["needs_interchangeable_pan"]:
             # SC 可換膜衣鍋查詢
             max_weight = params["max_weight"] or 100
-            min_weight = params["min_weight"] or (max_weight * 0.3)  # 預設最小為最大的 30%
+            min_weight = params["min_weight"] or (
+                max_weight * 0.3
+            )  # 預設最小為最大的 30%
 
             result = find_sc_interchangeable_combination_v2(max_weight, min_weight)
             result["type"] = "sc_interchangeable"
@@ -491,10 +506,15 @@ async def natural_language_query(request: QueryRequest) -> QueryResponse:
                         "equipment_type": equipment_type,
                         "target_weight": target_weight,
                         "recommended_model": model,
-                        "density_basis": EQUIPMENT_DATA["equipment_types"][equipment_type]["density_basis"]
+                        "density_basis": EQUIPMENT_DATA["equipment_types"][
+                            equipment_type
+                        ]["density_basis"],
                     }
                 else:
-                    result = {"type": "error", "message": f"找不到適合 {target_weight} 公斤的 {equipment_type} 型號"}
+                    result = {
+                        "type": "error",
+                        "message": f"找不到適合 {target_weight} 公斤的 {equipment_type} 型號",
+                    }
             else:
                 # 推薦所有適合的設備類型
                 recommendations = {}
@@ -506,7 +526,7 @@ async def natural_language_query(request: QueryRequest) -> QueryResponse:
                 result = {
                     "type": "multi_recommendation",
                     "target_weight": target_weight,
-                    "recommendations": recommendations
+                    "recommendations": recommendations,
                 }
 
         else:
@@ -518,7 +538,7 @@ async def natural_language_query(request: QueryRequest) -> QueryResponse:
 
         if result.get("type") == "general_query":
             # 對於一般查詢，直接使用 LLM
-            model = genai.GenerativeModel('gemini-2.0-flash')
+            model = genai.GenerativeModel("gemini-2.0-flash")
             equipment_info = json.dumps(EQUIPMENT_DATA, ensure_ascii=False, indent=2)
 
             if language == "en":
@@ -547,7 +567,7 @@ Please answer the following question in English:
             query=request.query,
             response=response_text,
             recommendations=[result] if result else None,
-            equipment_type=params.get("equipment_type")
+            equipment_type=params.get("equipment_type"),
         )
 
     except Exception as e:
@@ -560,7 +580,7 @@ async def search_equipment(
     min_weight: Optional[float] = None,
     max_weight: Optional[float] = None,
     min_volume: Optional[float] = None,
-    max_volume: Optional[float] = None
+    max_volume: Optional[float] = None,
 ):
     """結構化查詢設備型號"""
     equipment_type = equipment_type.upper()
@@ -591,15 +611,17 @@ async def search_equipment(
             "min_weight": min_weight,
             "max_weight": max_weight,
             "min_volume": min_volume,
-            "max_volume": max_volume
+            "max_volume": max_volume,
         },
         "results": results,
-        "count": len(results)
+        "count": len(results),
     }
 
 
 @app.get("/api/sc/interchangeable")
-async def sc_interchangeable_pan(min_weight: float, max_weight: float, language: str = "zh"):
+async def sc_interchangeable_pan(
+    min_weight: float, max_weight: float, language: str = "zh"
+):
     """
     SC 包衣機可換膜衣鍋方案查詢（精確版）
 
@@ -627,16 +649,21 @@ async def sc_interchangeable_pan(min_weight: float, max_weight: float, language:
         "main_machine": main_machine,
         "combination": combination,
         "pan_count": len(combination),
-        "recommendation": recommendation
+        "recommendation": recommendation,
     }
 
 
 @app.get("/health")
 async def health_check():
     """健康檢查端點"""
-    return {"status": "healthy", "gemini_configured": bool(GEMINI_API_KEY), "version": "2.0.0"}
+    return {
+        "status": "healthy",
+        "gemini_configured": bool(GEMINI_API_KEY),
+        "version": "2.0.0",
+    }
 
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="0.0.0.0", port=8000)
