@@ -1,5 +1,5 @@
 {
   "build_command": "npm install && npm run build",
-  "start_command": "npx serve -s dist -l ${PORT:-3000}",
-  "framework": "vite"
+  "static": true,
+  "outputDir": "dist"
 }
