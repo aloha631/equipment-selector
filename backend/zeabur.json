@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schema.zeabur.app/template.json",
+  "name": "equipment-selector-backend",
+  "description": "台灣元成機械設備選型查詢系統 - 後端 API",
+  "build": {
+    "type": "python"
+  },
+  "start": "uvicorn main:app --host 0.0.0.0 --port $PORT",
+  "ports": [8000],
+  "env": {
+    "GEMINI_API_KEY": {
+      "description": "Google Gemini API Key",
+      "required": true
+    }
+  }
+}

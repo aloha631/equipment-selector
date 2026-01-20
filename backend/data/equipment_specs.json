@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2024-01-01",
+    "company": "台灣元成機械",
+    "description": "三大機型工作容積、工作能力規格資料"
+  },
+  "equipment_types": {
+    "SMG": {
+      "full_name": "超級混合造粒機",
+      "english_name": "Super Mixer Granulator",
+      "density_basis": 0.5,
+      "density_unit": "g/ml",
+      "description": "用於製藥、食品等行業的混合造粒製程",
+      "features": ["高速混合", "濕式造粒", "均勻混合"],
+      "models": [
+        {"model": "SMG-5", "max_volume": 3.5, "min_volume": 1.8, "max_weight": 1.8, "min_weight": 0.9},
+        {"model": "SMG-10", "max_volume": 7, "min_volume": 3.5, "max_weight": 3.5, "min_weight": 1.8},
+        {"model": "SMG-20", "max_volume": 14, "min_volume": 7, "max_weight": 7, "min_weight": 3.5},
+        {"model": "SMG-50", "max_volume": 35, "min_volume": 17.5, "max_weight": 17.5, "min_weight": 8.75},
+        {"model": "SMG-100", "max_volume": 70, "min_volume": 35, "max_weight": 35, "min_weight": 17.5},
+        {"model": "SMG-150", "max_volume": 105, "min_volume": 52.5, "max_weight": 52.5, "min_weight": 26.25},
+        {"model": "SMG-250", "max_volume": 175, "min_volume": 87.5, "max_weight": 87.5, "min_weight": 43.75},
+        {"model": "SMG-300", "max_volume": 210, "min_volume": 105, "max_weight": 105, "min_weight": 52.5},
+        {"model": "SMG-400", "max_volume": 280, "min_volume": 140, "max_weight": 140, "min_weight": 70},
+        {"model": "SMG-600", "max_volume": 420, "min_volume": 210, "max_weight": 210, "min_weight": 105},
+        {"model": "SMG-800", "max_volume": 560, "min_volume": 280, "max_weight": 280, "min_weight": 140},
+        {"model": "SMG-1000", "max_volume": 700, "min_volume": 350, "max_weight": 350, "min_weight": 175},
+        {"model": "SMG-2000", "max_volume": 1400, "min_volume": 700, "max_weight": 700, "min_weight": 350}
+      ]
+    },
+    "FBD": {
+      "full_name": "流動床乾燥機",
+      "english_name": "Fluidized Bed Dryer",
+      "density_basis": 0.5,
+      "density_unit": "g/ml",
+      "description": "用於製藥、化工等行業的流動床乾燥製程",
+      "features": ["流動床乾燥", "均勻乾燥", "溫度控制"],
+      "models": [
+        {"model": "FBD-2", "container_volume": 6.67, "max_volume": 4.67, "min_volume": 3.33, "max_weight": 2.33, "min_weight": 1.67},
+        {"model": "FBD-8", "container_volume": 26.67, "max_volume": 18.67, "min_volume": 13.33, "max_weight": 9.33, "min_weight": 6.67},
+        {"model": "FBD-15", "container_volume": 50, "max_volume": 35, "min_volume": 25, "max_weight": 17.5, "min_weight": 12.5},
+        {"model": "FBD-30", "container_volume": 100, "max_volume": 70, "min_volume": 50, "max_weight": 35, "min_weight": 25},
+        {"model": "FBD-60", "container_volume": 200, "max_volume": 140, "min_volume": 100, "max_weight": 70, "min_weight": 50},
+        {"model": "FBD-100", "container_volume": 333.33, "max_volume": 233.33, "min_volume": 166.67, "max_weight": 116.67, "min_weight": 83.33},
+        {"model": "FBD-120", "container_volume": 445, "max_volume": 312, "min_volume": 223, "max_weight": 156, "min_weight": 111},
+        {"model": "FBD-150", "container_volume": 500, "max_volume": 350, "min_volume": 250, "max_weight": 175, "min_weight": 125},
+        {"model": "FBD-200", "container_volume": 720, "max_volume": 504, "min_volume": 360, "max_weight": 252, "min_weight": 180},
+        {"model": "FBD-300", "container_volume": 1000, "max_volume": 700, "min_volume": 500, "max_weight": 350, "min_weight": 250},
+        {"model": "FBD-400", "container_volume": 1333.33, "max_volume": 933.33, "min_volume": 666.67, "max_weight": 466.67, "min_weight": 333.33},
+        {"model": "FBD-500", "container_volume": 1666.67, "max_volume": 1166.67, "min_volume": 833.33, "max_weight": 583.33, "min_weight": 416.67}
+      ]
+    },
+    "SC": {
+      "full_name": "包衣機",
+      "english_name": "Sugar Coater / Film Coater",
+      "density_basis": 0.7,
+      "density_unit": "g/ml",
+      "description": "用於製藥行業的錠劑包衣製程，支援可換膜衣鍋功能",
+      "features": ["糖衣包覆", "膜衣包覆", "可換膜衣鍋", "最多可跨3個尺寸"],
+      "interchangeable_pan": true,
+      "max_pan_sizes": 3,
+      "models": [
+        {"model": "SC-30", "pan_diameter": 30, "max_volume": 1.5, "min_volume": 0.9, "max_weight": 1.0, "min_weight": 0.6},
+        {"model": "SC-40", "pan_diameter": 40, "max_volume": 5.6, "min_volume": 3.3, "max_weight": 3.9, "min_weight": 2.3},
+        {"model": "SC-50", "pan_diameter": 50, "max_volume": 9.5, "min_volume": 5.7, "max_weight": 6.7, "min_weight": 4.0},
+        {"model": "SC-60", "pan_diameter": 60, "max_volume": 18, "min_volume": 10.6, "max_weight": 12, "min_weight": 7.4},
+        {"model": "SC-70", "pan_diameter": 70, "max_volume": 33, "min_volume": 20, "max_weight": 23, "min_weight": 14},
+        {"model": "SC-80", "pan_diameter": 80, "max_volume": 43, "min_volume": 25.9, "max_weight": 30, "min_weight": 18},
+        {"model": "SC-90", "pan_diameter": 90, "max_volume": 62, "min_volume": 37.4, "max_weight": 44, "min_weight": 26},
+        {"model": "SC-100", "pan_diameter": 100, "max_volume": 88, "min_volume": 52.9, "max_weight": 62, "min_weight": 37},
+        {"model": "SC-125", "pan_diameter": 125, "max_volume": 210, "min_volume": 125.8, "max_weight": 147, "min_weight": 88},
+        {"model": "SC-150", "pan_diameter": 150, "max_volume": 360, "min_volume": 216, "max_weight": 252, "min_weight": 151},
+        {"model": "SC-160", "pan_diameter": 160, "max_volume": 405, "min_volume": 243, "max_weight": 284, "min_weight": 170},
+        {"model": "SC-170", "pan_diameter": 170, "max_volume": 513, "min_volume": 307.8, "max_weight": 359, "min_weight": 215},
+        {"model": "SC-180", "pan_diameter": 180, "max_volume": 718, "min_volume": 430.9, "max_weight": 503, "min_weight": 302},
+        {"model": "SC-190", "pan_diameter": 190, "max_volume": 891, "min_volume": 534.6, "max_weight": 624, "min_weight": 374},
+        {"model": "SC-200", "pan_diameter": 200, "max_volume": 1085, "min_volume": 650.7, "max_weight": 759, "min_weight": 455}
+      ]
+    }
+  },
+  "units": {
+    "volume": "公升 (L)",
+    "weight": "公斤 (Kg/Batch)",
+    "pan_diameter": "公分 (cm)"
+  },
+  "query_hints": {
+    "examples": [
+      "我需要做 50 公斤的錠劑，推薦哪個機型？",
+      "產量範圍 100-300 公斤，適合哪個 SC 型號？",
+      "SMG-100 可以處理多少公斤？",
+      "FBD 有哪些型號？",
+      "包衣機最大可以做多少？"
+    ]
+  }
+}
